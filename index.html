@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Autoplay</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      background: black;
+    }
+    video {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      min-width: 100%;
+      min-height: 100%;
+      object-fit: cover;
+    }
+    .tap-text {
+      position: absolute;
+      bottom: 20px;
+      width: 100%;
+      text-align: center;
+      color: white;
+      font-family: Arial, sans-serif;
+      font-size: 15px;
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+
+<video id="video" autoplay muted loop playsinline>
+  <source src="video.mov" type="video/mp4">
+</video>
+
+<div class="tap-text">Tap anywhere to enable sound 🔊</div>
+
+<script>
+  const video = document.getElementById("video");
+  const tapText = document.querySelector(".tap-text");
+  document.body.addEventListener("click", () => {
+    video.muted = false;
+    video.play();
+    tapText.style.display = "none";
+  }, { once: true });
+</script>
+
+</body>
+</html>
